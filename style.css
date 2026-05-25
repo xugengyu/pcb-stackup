@@ -1,0 +1,523 @@
+/* ==========================================================================
+   PCB Stackup Visualizer Styles
+   ========================================================================== */
+
+.stackup-app {
+  display: block;
+  width: 100%;
+  background: var(--bg);
+  color: var(--text-primary);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+/* Sidebar panel */
+.stackup-sidebar {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  max-height: calc(100vh - var(--nav-height) - 100px);
+  overflow-y: auto;
+}
+
+/* Controls Panel */
+.panel-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  border-bottom: 1px solid var(--border-light);
+  padding-bottom: var(--space-md);
+}
+
+.panel-section:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.panel-title {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+  margin-bottom: var(--space-xs);
+}
+
+/* Flex buttons */
+.btn-group {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-sm);
+}
+
+.btn {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: var(--text-sm);
+  transition: all var(--transition-fast);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+}
+
+.btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.btn--primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.btn--primary:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+  color: #ffffff;
+}
+
+/* Draggable List Styles */
+.layer-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  list-style: none;
+}
+
+.layer-item {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: var(--space-sm);
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  cursor: grab;
+  user-select: none;
+  transition: all var(--transition-fast);
+}
+
+.layer-item.dragging {
+  opacity: 0.5;
+  border-style: dashed;
+  border-color: var(--accent);
+  transform: scale(0.98);
+}
+
+.layer-item:active {
+  cursor: grabbing;
+}
+
+.layer-drag-handle {
+  color: var(--text-tertiary);
+  cursor: grab;
+  font-size: var(--text-lg);
+  display: flex;
+  align-items: center;
+}
+
+.layer-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+}
+
+.layer-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.layer-name-input {
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--text-primary);
+  font-weight: 600;
+  font-size: var(--text-sm);
+  width: 100%;
+  padding: 2px 4px;
+  border-radius: var(--radius-sm);
+}
+
+.layer-name-input:focus {
+  background: var(--bg-surface);
+  border-color: var(--border);
+  outline: none;
+}
+
+.layer-props {
+  display: flex;
+  gap: var(--space-sm);
+  align-items: center;
+}
+
+.layer-prop {
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.layer-prop input {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  width: 50px;
+  text-align: right;
+  padding: 1px 4px;
+  border-radius: var(--radius-sm);
+  font-size: var(--text-xs);
+}
+
+.layer-prop input:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+
+.layer-type-badge {
+  font-size: 10px;
+  text-transform: uppercase;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: var(--radius-full);
+}
+
+.layer-type-badge.copper {
+  background: rgba(232, 168, 124, 0.15);
+  color: #e8a87c;
+}
+
+.layer-type-badge.dielectric {
+  background: rgba(92, 196, 180, 0.15);
+  color: #5cc4b4;
+}
+
+.btn-delete {
+  background: transparent;
+  border: none;
+  color: var(--text-tertiary);
+  cursor: pointer;
+  padding: var(--space-xs);
+  border-radius: var(--radius-sm);
+  transition: all var(--transition-fast);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-delete:hover {
+  color: #ff6b6b;
+  background: rgba(255, 107, 107, 0.1);
+}
+
+/* Visualization Canvas */
+.visualizer-container {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  min-height: 500px;
+}
+
+.visualizer-header {
+  padding: var(--space-md);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--bg-elevated);
+}
+
+.visualizer-title {
+  font-size: var(--text-base);
+  font-weight: 600;
+}
+
+.canvas-wrapper {
+  flex: 1;
+  position: relative;
+  overflow: auto;
+  padding: var(--space-lg);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Interactive SVG elements styling */
+.pcb-svg {
+  background: #151515; /* Dark background inside the visualizer is standard and looks techy */
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+}
+
+.svg-layer {
+  cursor: grab;
+  transition: opacity var(--transition-fast), filter var(--transition-fast);
+}
+
+.svg-layer:active {
+  cursor: grabbing;
+}
+
+.svg-layer.dragging-layer {
+  opacity: 0.6;
+  filter: brightness(1.3);
+}
+
+.svg-layer-copper {
+  fill: url(#copper-grad);
+  stroke: #8c5830;
+  stroke-width: 1px;
+}
+
+.svg-layer-copper:hover {
+  filter: brightness(1.15);
+}
+
+.svg-layer-dielectric {
+  fill: #2e5e47; /* Standard green dielectric */
+  fill-opacity: 0.95;
+  stroke: #132b20;
+  stroke-width: 1px;
+}
+
+.svg-layer-dielectric:hover {
+  filter: brightness(1.08);
+}
+
+.svg-layer-dielectric-alt {
+  fill: #4b8f6e; /* Lighter shade of green for adjacent dielectrics */
+  fill-opacity: 0.95;
+  stroke: #224c37;
+  stroke-width: 1px;
+}
+
+.svg-layer-dielectric-alt:hover {
+  filter: brightness(1.08);
+}
+
+/* Via Visuals */
+.svg-via-body {
+  fill: url(#copper-grad);
+  stroke: #8c5830;
+  stroke-width: 1px;
+  cursor: grab;
+}
+
+.svg-via-body:active {
+  cursor: grabbing;
+}
+
+.svg-via-plating {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 1px;
+  stroke-dasharray: 2, 3;
+  opacity: 0.4;
+}
+
+.svg-via-pad {
+  fill: url(#copper-grad);
+  stroke: #8c5830;
+  stroke-width: 1px;
+  cursor: ns-resize;
+  transition: filter var(--transition-fast);
+}
+
+.svg-via-pad:hover {
+  filter: brightness(1.2);
+}
+
+.via-hover-highlight {
+  fill: transparent;
+  stroke: var(--accent);
+  stroke-width: 2px;
+  stroke-dasharray: 4, 4;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition-fast);
+}
+
+.via-group:hover .via-hover-highlight {
+  opacity: 1;
+}
+
+.via-delete-btn {
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.via-group:hover .via-delete-btn {
+  opacity: 0.9;
+}
+
+.via-delete-btn:hover {
+  filter: brightness(1.3);
+}
+
+/* Tooltip / Stats style overlay */
+.stats-overlay {
+  position: absolute;
+  bottom: var(--space-md);
+  left: var(--space-md);
+  background: rgba(21, 21, 21, 0.85);
+  backdrop-filter: blur(8px);
+  border: 1px solid #333333;
+  border-radius: var(--radius-md);
+  padding: var(--space-sm) var(--space-md);
+  pointer-events: none;
+  display: flex;
+  gap: var(--space-lg);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: #eeeeee;
+}
+
+.stat-item span {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* Snap Guide styling */
+.snap-guide {
+  stroke: var(--accent);
+  stroke-width: 1.5px;
+  stroke-dasharray: 5, 5;
+  opacity: 0.7;
+}
+
+.snap-label {
+  fill: var(--accent);
+  font-size: 10px;
+  font-family: var(--font-sans);
+  font-weight: 600;
+}
+
+/* Custom Context Menu */
+.context-menu {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  padding: 4px 0;
+  min-width: 160px;
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  user-select: none;
+}
+
+.context-menu-item {
+  padding: 6px 16px;
+  cursor: pointer;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.context-menu-item:hover {
+  background: var(--accent-light);
+  color: var(--accent);
+}
+
+.context-menu-item.danger:hover {
+  background: rgba(255, 107, 107, 0.1);
+  color: #ff6b6b;
+}
+
+.context-menu-divider {
+  height: 1px;
+  background: var(--border-light);
+  margin: 4px 0;
+}
+
+/* Add Layer Hover trigger */
+.add-layer-group {
+  cursor: pointer;
+}
+
+.add-layer-trigger-line {
+  stroke: var(--accent);
+  stroke-width: 1.5px;
+  stroke-dasharray: 4, 4;
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.add-layer-trigger-btn-bg-copper {
+  fill: #e3a857;
+  opacity: 0;
+  transition: opacity var(--transition-fast), filter var(--transition-fast);
+  cursor: pointer;
+}
+
+.add-layer-trigger-btn-bg-copper:hover {
+  filter: brightness(1.15);
+}
+
+.add-layer-trigger-btn-bg-dielectric {
+  fill: #2e5e47;
+  opacity: 0;
+  transition: opacity var(--transition-fast), filter var(--transition-fast);
+  cursor: pointer;
+}
+
+.add-layer-trigger-btn-bg-dielectric:hover {
+  filter: brightness(1.15);
+}
+
+.add-layer-trigger-btn-text {
+  fill: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: bold;
+  text-anchor: middle;
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+  pointer-events: none;
+}
+
+.add-layer-group:hover .add-layer-trigger-line,
+.add-layer-group:hover .add-layer-trigger-btn-bg-copper,
+.add-layer-group:hover .add-layer-trigger-btn-bg-dielectric,
+.add-layer-group:hover .add-layer-trigger-btn-text {
+  opacity: 1;
+}
+
+/* Via Annotations */
+.svg-via-label {
+  fill: #fcd89b;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 9px;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.9);
+  pointer-events: none;
+}
+
+.svg-via-label-line {
+  stroke: #cf9444;
+  stroke-width: 0.8px;
+  stroke-dasharray: 2, 2;
+  opacity: 0.7;
+  pointer-events: none;
+}

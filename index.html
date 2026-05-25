@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PCB Stack Up Visualizer</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <!-- ====== Navigation ====== -->
+  <nav class="nav" id="main-nav"></nav>
+
+  <!-- ====== Main content ====== -->
+  <main class="page-content">
+    <div class="container container--wide">
+      <header style="margin-bottom: var(--space-xl); display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: var(--space-md);">
+        <div>
+          <h1 class="hero__name" style="margin-bottom: var(--space-xs);">PCB Stack Up Visualizer</h1>
+          <p style="color: var(--text-secondary); font-size: var(--text-base);">
+            Design and optimize your multilayer PCB dielectric and copper layers. Add, drag-reorder, and interactively size vias.
+          </p>
+        </div>
+        <a href="https://neonphasor.github.io/blog/apps.html" style="color: var(--accent); font-weight: 500;">&larr; Back to Apps</a>
+      </header>
+
+      <!-- Visualizer App Container -->
+      <div class="stackup-app">
+        <!-- Visualization Canvas -->
+        <section class="visualizer-container" style="min-height: 520px;">
+          <div class="visualizer-header" style="flex-wrap: wrap; gap: var(--space-md);">
+            <div style="display: flex; align-items: center; gap: var(--space-md); flex-wrap: wrap;">
+              <span class="visualizer-title" style="margin-right: var(--space-sm);">2D Cross Section View</span>
+              <div class="btn-group" style="display: inline-flex; width: auto; gap: var(--space-xs);">
+                <button id="btn-add-copper" class="btn" style="padding: 6px 12px; font-size: 12px; height: 32px; background: rgba(227, 168, 87, 0.15); border-color: rgba(227, 168, 87, 0.4); color: #fcd89b;">
+                  + Copper
+                </button>
+                <button id="btn-add-dielectric" class="btn" style="padding: 6px 12px; font-size: 12px; height: 32px; background: rgba(74, 143, 116, 0.15); border-color: rgba(74, 143, 116, 0.4); color: #a4dfc5;">
+                  + Dielectric
+                </button>
+                <button id="btn-add-via" class="btn btn--primary" style="padding: 6px 12px; font-size: 12px; height: 32px; margin-left: 8px;">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px;"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>
+                  Add Via
+                </button>
+                <button id="btn-export-xml" class="btn" style="padding: 6px 12px; font-size: 12px; height: 32px; margin-left: 8px;">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                  Export XML
+                </button>
+                <button id="btn-import-xml" class="btn" style="padding: 6px 12px; font-size: 12px; height: 32px;">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                  Import XML
+                </button>
+              </div>
+              <input type="file" id="file-import-input" accept=".xml" style="display: none;">
+            </div>
+            
+            <div style="font-size: var(--text-sm); color: var(--text-secondary); display: flex; gap: var(--space-lg); font-family: var(--font-sans);">
+              <div>Thickness: <strong id="total-thickness-val" style="color: var(--text-primary);">0.0</strong> mil</div>
+              <div>Copper Layers: <strong id="stat-copper-count" style="color: var(--text-primary);">0</strong></div>
+              <div>Dielectric Layers: <strong id="stat-dielectric-count" style="color: var(--text-primary);">0</strong></div>
+            </div>
+          </div>
+
+          <div class="canvas-wrapper" style="padding: var(--space-xl);">
+            <!-- Interactivity target SVG (Made wider) -->
+            <svg id="stackup-svg" class="pcb-svg" width="900" height="400" viewBox="0 0 900 400" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <!-- Copper Metallic Gradient -->
+                <linearGradient id="copper-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#e3a857" />
+                  <stop offset="35%" stop-color="#fcd89b" />
+                  <stop offset="70%" stop-color="#cf9444" />
+                  <stop offset="100%" stop-color="#b0782e" />
+                </linearGradient>
+
+                <!-- Dielectric Hatch/Mesh Pattern -->
+                <pattern id="dielectric-pattern" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45 0 0)">
+                  <line x1="0" y1="0" x2="0" y2="10" stroke="#1d3831" stroke-width="2" />
+                  <rect width="10" height="10" fill="#1b2a26" opacity="0.8" />
+                  <line x1="0" y1="0" x2="10" y2="0" stroke="#1e3a33" stroke-width="1" />
+                </pattern>
+              </defs>
+              <!-- Dynamic groups rendered here -->
+              <g id="svg-layers-group"></g>
+              <g id="svg-vias-group"></g>
+              <g id="svg-guides-group"></g>
+            </svg>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p class="footer__text">&copy; 2026 Neon Phasor. Built with care.</p>
+  </footer>
+
+  <!-- Custom Context Menu -->
+  <div id="context-menu" class="context-menu" style="display: none; position: fixed; z-index: 9999;"></div>
+
+  <script src="js/nav.js"></script>
+  <script src="js/main.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>
